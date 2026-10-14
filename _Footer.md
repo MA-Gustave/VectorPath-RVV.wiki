@@ -1,0 +1,1 @@
+Independent experimental software. Inherited licence/copyright notices remain in effect. [VectorPath RVV](https://github.com/MA-Gustave/vectorpath-rvv) · [VLA MethodLab](https://github.com/MA-Gustave/vla-methodlab).

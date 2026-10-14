@@ -1,0 +1,48 @@
+> **Independent experimental fork:** Maintained by Gustave Leblanc (MA-Gustave), not the official simdjson project. [Scope and provenance](https://github.com/MA-Gustave/vectorpath-rvv/wiki/Scope-and-Provenance).
+
+# Build and toolchains
+
+## Environments
+
+1. **Ordinary x86-64 / ARM host:** build inherited or generic simdjson targets, but do not treat these as tests of a RISC-V vector machine.
+2. **Linux + cross-compiler + QEMU user-mode:** correctness and VLEN coverage under emulation; not native speed measurements.
+3. **Native RISC-V RVV 1.0 hardware:** preferred for the full correctness and performance workflow.
+4. **Windows with WSL:** supported by the provided `run_tests.py` delegation to a configured Linux distro; Windows PowerShell alone is not an RVV toolchain.
+
+## Toolchain files
+
+The tree provides the following toolchain definitions:
+
+- [`cmake/toolchains/rvv-vla-qemu-gcc.cmake`](https://github.com/MA-Gustave/vectorpath-rvv/blob/main/cmake/toolchains/rvv-vla-qemu-gcc.cmake) — searches for `riscv64-linux-gnu-gcc`, `riscv64-linux-gnu-g++`, and optionally `qemu-riscv64`.
+- [`cmake/toolchains/rvv-vla-qemu-clang.cmake`](https://github.com/MA-Gustave/vectorpath-rvv/blob/main/cmake/toolchains/rvv-vla-qemu-clang.cmake) — Clang target `riscv64-linux-gnu`, Debian-style cross toolchain integration, and optionally QEMU.
+
+Both use `RVV_MARCH` (default `rv64gcv`) and `RVV_CPP_FLAGS`, while `RVV_SYSROOT` may be used as the QEMU `-L` runtime prefix. The Clang file intentionally does **not** indiscriminately set a cross sysroot, due to linker-script path handling on Debian layouts.
+
+## Recommended way to build RVV test targets
+
+Prefer the wrapper, which configures compiler choice, architecture flags, labels, emulator settings and VLEN matrix together:
+
+```bash
+python3 scripts/rvv/run_tests.py --compiler gcc --profile global --suite rvv
+python3 scripts/rvv/run_tests.py --compiler clang --profile global --suite rvv
+python3 scripts/rvv/run_tests.py --compiler gcc --profile dispatch --suite rvv
+```
+
+Additional flags:
+
+```bash
+python3 scripts/rvv/run_tests.py --compiler gcc --profile global \
+  --suite all --vlens 128,256,512,1024 --jobs 4
+```
+
+`--suite all` includes `rvv` and `acceptance` groups and therefore requires more prerequisites and time than the normal RVV-only path. The runner uses separate build directories at `.repodiag/builds/<compiler>-<profile>` by default.
+
+## CMake and RVV tests
+
+The fork's RVV test source list is under [`tests/rvv/CMakeLists.txt`](https://github.com/MA-Gustave/vectorpath-rvv/blob/main/tests/rvv/CMakeLists.txt), with test activation described through `SIMDJSON_RVV_TESTS=ON`. The runner also enables `SIMDJSON_DEVELOPER_MODE=ON` and selects `Release`.
+
+Do **not** mistake a CMake configure success for a native functional test. Confirm the selected implementation, successful test execution and runtime environment.
+
+## Reproducibility checklist
+
+Record: Git SHA, toolchain binary paths and versions, `-march`/`-mabi`, compile definitions, link details, `QEMU_CPU` when applicable, real VLEN and CPU where native, suite target, corpus hashes, and exit status. Keep raw logs. See [Testing and correctness](https://github.com/MA-Gustave/vectorpath-rvv/wiki/Testing-and-Correctness).
