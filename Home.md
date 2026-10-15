@@ -1,3 +1,5 @@
+**Licensing alert:** this is mixed-origin simdjson-derived code. No permission is granted to put *verified separately reserved original additions* into official simdjson. Prior Apache/MIT licences and statutory rights remain valid. See [Licences and credits](Licences-and-Credits).
+
 # VectorPath RVV — Wiki
 
 **An experimental RVV-VLA JSON processing engine focused on vectorized execution paths and adaptive Stage 1 planning.**
