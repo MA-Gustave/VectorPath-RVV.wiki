@@ -41,3 +41,15 @@ The available E00–E14 matrix is fixed. Research descriptions explicitly distin
 ### How can I verify that a result belongs to the current branch?
 
 Require the exact Git SHA, reproducible commands and matching raw logs. Do not equate old lab numbers with the new v5 tree unless provenance establishes the connection.
+
+### Why are the default A2 settings different from old wiki pages?
+
+The 18 October 2026 RC consolidates A2 level 2, a 16 KiB gate and packed paths disabled. Older E00–E14 and migration pages are historical. See [Release candidate](Release-Candidate-A2-2026-10-18).
+
+### Are SIMPLE_RUN and NL4 enabled in the version planned for delivery?
+
+**No.** Both are present as optional compile-time experiments and default to disabled. Tests 103–104 showed large synthetic escape benefits but no clear universal improvement on ordinary public JSON on both targets.
+
+### Is VectorPath already the benchmarked final release?
+
+**No.** The documented 101–104 ratios measure the historic A2 experimental fork against the official **fallback** backend. New VectorPath RC correctness and performance must be verified by Test 106 on both machines before a final version is frozen.

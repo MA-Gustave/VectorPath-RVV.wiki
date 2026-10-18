@@ -4,6 +4,12 @@
 
 > **Performance claims require native RVV hardware.** QEMU is appropriate for many correctness checks but **not** for comparing native parser throughput.
 
+## Current archived native evidence: A2 vs official fallback
+
+The 18-document Test 104 public performance stratum reports **A2_G16384 / official 5.0.4 fallback DOM throughput** of **1.8944x on EPCC** and **1.5945x on Cloud-V**. The official comparator is **fallback**, not an RVV implementation. Stage 2 experiments improved synthetic dense escaped strings substantially but had small public-document regressions on Cloud-V. See the full [Results 2026-10-18](Results-2026-10-18), including the 95 tiny valid JSONTestSuite files where official fallback was faster.
+
+**These measurements are not validation of the newly consolidated VectorPath RC.** The new `VP_STABLE / A2_ORIGINAL` native comparison is Test 106 and must pass on both platforms before release. Older `bench_native.py` native comparisons against a v5.0.3 VLS reference are a **different experiment**: never combine its ratio with the later v5.0.4 fallback results.
+
 ## Benchmark harness
 
 The source includes [`scripts/rvv/perf/bench_native.py`](https://github.com/MA-Gustave/vectorpath-rvv/blob/main/scripts/rvv/perf/bench_native.py) and [`scripts/rvv/native_suite.py`](https://github.com/MA-Gustave/vectorpath-rvv/blob/main/scripts/rvv/native_suite.py).

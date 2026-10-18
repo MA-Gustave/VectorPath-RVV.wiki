@@ -18,6 +18,18 @@ The tree provides the following toolchain definitions:
 
 Both use `RVV_MARCH` (default `rv64gcv`) and `RVV_CPP_FLAGS`, while `RVV_SYSROOT` may be used as the QEMU `-L` runtime prefix. The Clang file intentionally does **not** indiscriminately set a cross sysroot, due to linker-script path handling on Debian layouts.
 
+## A2 release-candidate compiler controls (18 October 2026)
+
+The actual A2 RC defaults in `src/rvv/engines/engine_plan.h` are `SIMDJSON_RVV_ADAPTIVE_V2_LEVEL=2`, `SIMDJSON_RVV_ADAPTIVE_V2_MIN_BYTES=16384`, quick prefix 512, packed settings disabled. The three compiled Stage 2 variants use different source definitions, **not runtime toggles**:
+
+```text
+Stable:      -DSIMDJSON_VECTORPATH_STAGE2_SIMPLE_RUN=0 -DSIMDJSON_VECTORPATH_STAGE2_NL4=0
+SIMPLE_RUN:  -DSIMDJSON_VECTORPATH_STAGE2_SIMPLE_RUN=1
+NL4:         -DSIMDJSON_VECTORPATH_STAGE2_SIMPLE_RUN=1 -DSIMDJSON_VECTORPATH_STAGE2_NL4=1
+```
+
+Apply flags to `src/simdjson.cpp` or the selected amalgamated implementation consistently, never only the benchmark client. The RC prefers RVV-VLA when both VLA and VLS are available; for native A/B compile with `-O3 -march=rv64gcv -mabi=lp64d` and inspect the actually selected implementation. **Normal x86 CMake builds test fallback, not native RVV performance.** See [RC config](Release-Candidate-A2-2026-10-18).
+
 ## Recommended way to build RVV test targets
 
 Prefer the wrapper, which configures compiler choice, architecture flags, labels, emulator settings and VLEN matrix together:

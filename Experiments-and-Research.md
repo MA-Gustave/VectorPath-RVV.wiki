@@ -35,6 +35,14 @@ The branch includes [`scripts/rvv/engines/experiments.json`](https://github.com/
 
 Do not describe these as a continuously adapting engine or automatically discovered winners: the matrix is fixed and the operator controls the campaign.
 
+## Finalization direction — Tests 103–106
+
+- **Tests 103–104:** isolated actual Stage 2 C++ `SIMPLE_RUN` and `NL4` variants versus unchanged A2. Large synthetic dense-escape gains and small public regressions on Cloud-V justify retaining them as **opt-in research switches**.
+- **Test 105:** cross GCC/LLVM comparison proposed to test a compiler-related cause; source and harness readiness are not a completed scientific result.
+- **Test 106:** short release-candidate gate versus original same-machine A2, with all 18 public-file ratios and JSONTestSuite. The final goal is to **freeze and publish**, not continue open-ended tuning.
+
+This is an explicit separation of the experimentally optimized **VectorPath source** from the **MethodLab evidence harness**. See [Results](Results-2026-10-18) and [RC release gate](Release-Candidate-A2-2026-10-18).
+
 ## Evidence classes
 
 - **Documented observation:** backed by named logs, code snapshots or reproducible project data; not necessarily independently replicated.

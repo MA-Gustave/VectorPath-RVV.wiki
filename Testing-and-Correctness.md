@@ -45,8 +45,14 @@ A native host is not subject to the QEMU VLEN loop: record the physical hardware
 | Corpus hashes and provenance | Make reported equivalence repeatable |
 | Known failures | Prevent silent promotion of an invalid candidate |
 
+## October 2026 standardized conformance evidence and RC qualification
+
+Test 104 reports **340 JSONTestSuite cases checked on EPCC and Cloud-V**, with no unexpected `y_`/`n_` acceptance outcomes or cross-variant disagreements among official fallback, A2, SIMPLE_RUN and NL4. The `i_` cases are implementation-dependent; a consistent result is not a normative judgement. These checks apply to the **tested original A2/experimental binaries**, not automatically to the newly consolidated RC. The tiny 95 valid JSONTestSuite files are measured separately and must never be blended with 18 large public documents.
+
+**Test 106 is still required** for the RC: compare original historical A2 and new `VP_STABLE`, ensure stage2 optional variants preserve correctness (including malformed/Unicode/streaming/On-Demand), validate regenerated singleheader versus normal build, inspect each public document and collect binary hashes on **both machines**. See [A2 RC gate](Release-Candidate-A2-2026-10-18).
+
 ## Native acceptance gate
 
 The migration checklist calls for **native GCC global**, **native Clang global**, and **GCC dispatch** verification before promoting RVV-VLA. Confirm `rvv` and `rvv_vls` behavior separately; compare DOM, On-Demand and streaming semantics. Include incorrect JSON, escape crossings, UTF-8 edge cases, unusual numbers and block boundaries.
 
-**Documented state at the 13 October 2026 source snapshot:** the file [`RVV_V5_MIGRATION_STATUS.md`](https://github.com/MA-Gustave/vectorpath-rvv/blob/main/RVV_V5_MIGRATION_STATUS.md) says native correctness had **not yet been validated**. A later run must be published with logs to supersede that statement.
+**Historical state (13 October 2026 snapshot; not the later Test 104 status):** the file [`RVV_V5_MIGRATION_STATUS.md`](https://github.com/MA-Gustave/vectorpath-rvv/blob/main/RVV_V5_MIGRATION_STATUS.md) says native correctness had **not yet been validated**. A later run must be published with logs to supersede that statement.

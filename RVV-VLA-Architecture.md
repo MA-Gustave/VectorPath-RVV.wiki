@@ -20,7 +20,7 @@ The fork adds an experimental backend for the **RISC-V Vector Extension** with a
 | [`src/rvv/engines/`](https://github.com/MA-Gustave/vectorpath-rvv/tree/main/src/rvv/engines) | Experimental plan selection, workload profiling, structural writers and Stage 2 bridge |
 | [`tests/rvv/`](https://github.com/MA-Gustave/vectorpath-rvv/tree/main/tests/rvv) | Fork-specific regression and differential tests |
 
-These paths describe the **13 October 2026 development snapshot**; inspect the current branch for implementation details before attributing behavior to a release.
+The structural paths originate in the 13 October development snapshot; the 18 October RC changes defaults and Stage 2 options. Inspect the exact archived source/binary hash before attributing behavior to a release.
 
 ## Two-stage parsing context
 
@@ -43,6 +43,14 @@ The diagram is an **architectural overview**, not a guarantee that every API exe
 The project distinguishes scalable **`rvv`** from fixed-width **`rvv_vls`**, and its migration checklist asks that both be checked at runtime. The test harness offers `global` and `dispatch` build profiles. Native GCC 14.2 and Clang 20.1.2 behavior was specifically identified as requiring verification in the migration snapshot.
 
 Build-specific macro candidates visible in the source include `SIMDJSON_IMPLEMENTATION_RVV`, `SIMDJSON_IMPLEMENTATION_RVV_VLS`, `SIMDJSON_RVV_FORCE_PLAN` and `SIMDJSON_RVV_STAGE2_PREFETCH`. Do not change flags in one component while reusing artifacts compiled with different flags in another component: create separate build directories and record settings.
+
+## A2 RC and Stage 2 (18 October 2026)
+
+The delivered RC uses a **compile-time A2 bounded classifier (level 2, 512-byte prefix, 16 KiB gate)** and disables historically regressive packed paths by default. These are different from the 13 October migration snapshot defaults. Configuration is defined in `src/rvv/engines/engine_plan.h`; no online learning or continuous adaptation is implied.
+
+`src/generic/stage2/stringparsing.h` adds compile-only options to process consecutive simple JSON escapes (`SIMDJSON_VECTORPATH_STAGE2_SIMPLE_RUN=1`) and repeated four `\n` pairs (`SIMDJSON_VECTORPATH_STAGE2_NL4=1`, requiring SIMPLE_RUN). **Both default to OFF**. Stage 2 work is shared generic parser code; the existing Unicode `\uXXXX` path remains separate. Public-file negative results on Cloud-V mean these options are research variants, not global production defaults.
+
+The RC's regenerated `singleheader/` includes the RVV-VLA source; single-header correctness must be checked against normal source on target hardware before release. See [RC details](Release-Candidate-A2-2026-10-18).
 
 ## Engine library and experiment candidates
 

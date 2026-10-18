@@ -1,13 +1,29 @@
-# Using the separately versioned MethodLab
+# VectorPath engine and VLA-MethodLab — source separation
 
-VectorPath RVV is the C++ engine. **VLA MethodLab** contains orchestration, measurement workers, GUI, experiment patterns, benchmarks and archived reports.
+**VectorPath-RVV is the intended standalone C++ engine.** **VLA-MethodLab is the orchestration, correctness, experimental benchmark and evidence workspace.** Keep separate repositories and versioned source identities.
 
 ```text
 workspace/
-  vectorpath-rvv/
-  vla-methodlab/
+  vectorpath-rvv/   # new A2 release candidate, independent source tree
+  vla-methodlab/    # historical engine/ pinned for Tests 101–105
 ```
 
-In MethodLab, run `python tools/attach_vectorpath.py --source ../vectorpath-rvv` to install the engine as a local, Git-ignored `engine/` copy, then run `python tools/verify_release.py`. Do not commit MethodLab's local engine copy to its own repository.
+## Preserve older experiments
 
-The older integrated Lab's experimental results remain historical evidence, not fresh performance measurements of a new release.
+Tests 101–105 verify the historical `engine/` by its pre-RC source hashes. **Do not overwrite that directory with the new RC**: doing so invalidates source pinning and can break the existing tests. A new Lab installation or explicit engine attachment is a distinct workflow; do not use it to rewrite historical evidence.
+
+For new standalone checkouts, the Lab retains an `attach_vectorpath.py` workflow; consult `python tools/attach_vectorpath.py --help` and make sure you are not targeting the historical Test 101–105 tree before running it.
+
+## Test 106: compare old and new without modifying old
+
+The **Test 106** MethodLab extension uses a SHA-256-pinned, five-file RC source overlay to construct a **separate source copy in the new run directory**. It compares:
+
+- `OFFICIAL_504` — official simdjson 5.0.4 **fallback** (external reference);
+- `A2_ORIGINAL` — original experimental A2 / 16 KiB / packed-off;
+- `VP_STABLE` — optimized VectorPath defaults, original Stage 2;
+- `VP_SIMPLE` — RC with simple-escape decoder opt-in;
+- `VP_NL4` — RC with simple-escape decoder and NL4 opt-in.
+
+The release gate is **same-machine, same-compiler `VP_STABLE / A2_ORIGINAL`**, plus JSONTestSuite, public JSON and other correctness checks. Separate Cloud-V and EPCC ZIPs are required for final acceptance; a release-candidate ZIP alone is not enough.
+
+See [RC validation](Release-Candidate-A2-2026-10-18) and the MethodLab wiki [Test 106](https://github.com/MA-Gustave/vla-methodlab/wiki/Test-106-Release-Validation).

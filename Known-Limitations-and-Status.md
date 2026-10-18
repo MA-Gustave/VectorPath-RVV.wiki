@@ -6,6 +6,12 @@
 
 **Status snapshot: 13 October 2026.** This page describes what the supplied source record states; it is **not** a live CI dashboard or a current native-test certificate.
 
+## More recent update — 18 October 2026 (RC, not certified)
+
+The new A2 release candidate defaults to **A2 / 16 KiB / packed-off**, prefers RVV-VLA, and includes opt-in, default-disabled Stage 2 `SIMPLE_RUN`/`NL4` code. Local compilation and smoke tests were reported for the rebuilt normal and singleheader sources. **The native EPCC/Cloud-V Test 106 validation is not yet in the provided evidence**. Therefore, historical migration-state wording below applies to the earlier snapshot, while [A2 RC validation](Release-Candidate-A2-2026-10-18) applies to the new candidate. Do **not** claim a final stable public release, a new version tag or universal performance guarantee yet.
+
+Test 104's reported standardized conformance had no disagreements; on extremely tiny JSON documents (median 8 bytes) the official fallback beat original A2. Compiler/hardware interaction remains uncertain pending Test 105 cross-toolchain results. See [Results](Results-2026-10-18).
+
 ## Confirmed source organization
 
 - A backend called `rvv` and RVV-specific include/source/test directories appear in the snapshot.

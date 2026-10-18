@@ -1,6 +1,8 @@
 ### VectorPath RVV
 
 - [Home](Home)
+- [A2 release candidate](Release-Candidate-A2-2026-10-18)
+- [Results — Tests 101–104](Results-2026-10-18)
 - [Quick start](Quick-Start)
 - [Engine architecture](RVV-VLA-Architecture)
 - [Build and toolchains](Build-and-Toolchains)
