@@ -27,3 +27,7 @@ I am **not asking them** to perform validation, debugging, repairs, tuning, secu
 I may continue experimenting with, publishing and using the fork's results in other settings **where copyright, third-party rights and applicable licence terms permit**. No upstream endorsement, production readiness, security certification or general performance improvement is implied. Responsible users of the fork should test their actual workloads and operating conditions.
 
 **Documents:** [fork AI policy](https://github.com/MA-Gustave/vectorpath-rvv/blob/main/AI_USAGE_POLICY.md) · [upstream AI policy copy](https://github.com/MA-Gustave/vectorpath-rvv/blob/main/UPSTREAM_AI_USAGE_POLICY.md) · [original published policy](https://github.com/simdjson/simdjson/blob/master/AI_USAGE_POLICY.md)
+
+## Release evidence note — 18 October 2026
+
+**Current source validation scope:** Test 106 evidence applies to the frozen five benchmark-linked VectorPath C++ files; related x86/default CI #78 belongs to a different repository. Neither result changes authorship, licences or upstream contributor policies. See [release scope](Release-Status-and-Scope) and [CI limits](CI-Fuzzing-Valgrind-2026-10-18).

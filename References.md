@@ -38,3 +38,7 @@ These citations describe the original team's work; they do not establish that th
 ## Document version
 
 Wiki drafted **13 October 2026** from the user-supplied source snapshot, the fork-scope documentation package and public project research notes. Because the wiki is maintained in a **separate Git repository**, it has its own edit history. Pages should be updated with evidence and commit identifiers when the experimental status changes.
+
+## Release evidence note — 18 October 2026
+
+**Current source validation scope:** Test 106 evidence applies to the frozen five benchmark-linked VectorPath C++ files; related x86/default CI #78 belongs to a different repository. Neither result changes authorship, licences or upstream contributor policies. See [release scope](Release-Status-and-Scope) and [CI limits](CI-Fuzzing-Valgrind-2026-10-18).

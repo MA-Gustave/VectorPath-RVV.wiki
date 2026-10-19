@@ -1,27 +1,32 @@
-**Licensing alert:** this is mixed-origin simdjson-derived code. No permission is granted to put *verified separately reserved original additions* into official simdjson. Prior Apache/MIT licences and statutory rights remain valid. See [Licences and credits](Licences-and-Credits).
+> **Evidence snapshot — 18 October 2026.** This wiki documents the supplied frozen A2 source distribution and archived Test 106 evidence. It does **not** assert a GitHub release/tag exists or that the current `main` branch contains the distribution. VectorPath is an independent simdjson-derived fork, not upstream simdjson.
 
-# VectorPath RVV — Wiki
+# VectorPath-RVV — RISC-V RVV-VLA engine
 
-**An independent RVV-VLA JSON engine and A2-optimized release candidate (18 October 2026), with Stage 2 experiments opt-in and final native validation pending.**
+**Release focus:** A2 stable source snapshot, validated natively in MethodLab Test 106. VectorPath is the C++ simdjson-derived engine; **VLA-MethodLab** orchestrates experiments and holds independently pinned historical source snapshots. [Maintainer repository](https://github.com/MA-Gustave/VectorPath-RVV) · [MethodLab repository](https://github.com/MA-Gustave/VLA-MethodLab).
 
-**Maintainer/research developer:** Gustave Leblanc (MA-Gustave), for contributions supported by actual provenance. This is a derivative of simdjson, not an official simdjson release.
+## Final native performance result
 
-[VectorPath RVV engine repository](https://github.com/MA-Gustave/vectorpath-rvv) · [VLA MethodLab testing framework](https://github.com/MA-Gustave/vla-methodlab)
+| Test 106 confirmation, 18 pinned public JSON files | Cloud-V (`bpf3-16G-2`, GCC) | EPCC (`rvc02`, LLVM 16) |
+|---|---:|---:|
+| **Stable RVV-VLA A2 / official simdjson 5.0.4 fallback**, throughput | **1.6007× (+60.07%)** | **1.8946× (+89.46%)** |
+| Stable / historical A2 | 1.00001× (+0.001%) | 0.99959× (−0.041%) |
+| JSONTestSuite verdicts, 340 per machine | 340/340, zero reported discrepancies | 340/340, zero reported discrepancies |
 
-## Documentation
+Ratios are **per-document geometric means** in the **confirmation phase**. They do not imply superiority to optimized official x86 implementations, universal JSON workloads or even 2–110-byte documents. The native ELF files `VP_STABLE` and `A2_ORIGINAL` were **binary-identical within each platform**.
 
-- [A2 release candidate and final gate](Release-Candidate-A2-2026-10-18)
-- [Native results — Tests 101–104](Results-2026-10-18)
-- [Engine architecture](RVV-VLA-Architecture)
-- [Quick start](Quick-Start)
-- [Build and toolchains](Build-and-Toolchains)
-- [Testing and correctness](Testing-and-Correctness)
-- [Native benchmarking](Native-Benchmarks)
-- [Experiment-specific limitations](Known-Limitations-and-Status)
-- [Source provenance](Scope-and-Provenance)
-- [Licences and original-additions policy](Licences-and-Credits)
-- [Connection to MethodLab](Using-MethodLab)
+## Delivery profile
 
-**Documentation basis (18 October 2026):** historical fork wiki and MethodLab source plus the supplied VectorPath-RVV A2 release candidate and Test 101–104 reports. Earlier pages are retained as historical records; they do not supersede current RC defaults or native Test 106 release gates. These wiki ZIP updates are documentation artifacts and do not establish that the corresponding GitHub repositories have been updated.
+`SIMDJSON_RVV_ADAPTIVE_V2_LEVEL=2`, minimum `16384` bytes, packed writer/escape/quote/shift disabled, **RVV-VLA preferred** over optional VLS, original stable Stage 2. `SIMPLE_RUN` and `NL4` are **opt-in, not shipping defaults**.
 
-Existing Apache 2.0, MIT and third-party permissions for inherited or previously distributed code remain valid. The separate conditional rights notice applies only to eligible, individually identified original additions not already granted under a permissive licence.
+## Read in this order
+
+1. [Release status and exact scope](Release-Status-and-Scope) — measured candidate vs Git tag, provenance, exact baselines.
+2. [A2 configuration and build flags](Release-Candidate-A2-2026-10-18) — compiler controls, optional Stage 2, location of sources.
+3. [Final Test 106 results](Test-106-Final-Results) — all 18 documents, stage attribution, tiny JSON and escaped strings.
+4. [Test 107 evidence audit](Test-107-Evidence-Audit) — offline analysis; **not** a new benchmark.
+5. [CI fuzzing and Valgrind evidence](CI-Fuzzing-Valgrind-2026-10-18) — runs #74–78, separate repository, limits.
+6. [Reproducibility and artifact custody](Release-Reproducibility-and-Provenance) and [maintainer release checklist](Final-Release-Checklist).
+
+For general architecture, see [RVV-VLA architecture](RVV-VLA-Architecture), [quick start](Quick-Start), [testing](Testing-and-Correctness), [known limits](Known-Limitations-and-Status), [licences](Licences-and-Credits), and [upstream independence](Scope-and-Provenance).
+
+**Licensing:** mixed-origin simdjson-derived source. Preserve upstream notices and consult the repo's `LICENSE`, `LICENSE-SCOPE.md`, `PROVENANCE-ADDITIONS.md` and `UPSTREAM-EXCLUSION.md`. No endorsement, affiliation or acceptance by official simdjson is asserted.

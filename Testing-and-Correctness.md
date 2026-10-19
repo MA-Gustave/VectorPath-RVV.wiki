@@ -56,3 +56,11 @@ Test 104 reports **340 JSONTestSuite cases checked on EPCC and Cloud-V**, with n
 The migration checklist calls for **native GCC global**, **native Clang global**, and **GCC dispatch** verification before promoting RVV-VLA. Confirm `rvv` and `rvv_vls` behavior separately; compare DOM, On-Demand and streaming semantics. Include incorrect JSON, escape crossings, UTF-8 edge cases, unusual numbers and block boundaries.
 
 **Historical state (13 October 2026 snapshot; not the later Test 104 status):** the file [`RVV_V5_MIGRATION_STATUS.md`](https://github.com/MA-Gustave/vectorpath-rvv/blob/main/RVV_V5_MIGRATION_STATUS.md) says native correctness had **not yet been validated**. A later run must be published with logs to supersede that statement.
+
+## Completed release acceptance versus remaining scope (18 October 2026)
+
+**Test 106:** 340-case JSONTestSuite comparison **on each of Cloud-V and EPCC** with zero reported expected-verdict mismatch and zero variant disagreement; old A2 and stable VectorPath generated identical ELFs per host; public 18-file release gate PASS. This supersedes historic wording that release-candidate native validation was *not yet completed*, but does **not** prove all API paths, VLENs, streaming modes or sanitizers have been exhaustively checked.
+
+**Test 107:** independent **offline audit** of 167,835 already-recorded rows, not fresh native test execution; a local Tkinter hang was reported in one rerun and does not invalidate the prior archived evidence. [Test 107 detail](Test-107-Evidence-Audit).
+
+**CI:** #78 fuzzing/Valgrind passed in a separate related simdjson repository; only **five complete Valgrind summaries** from a provided partial x86/default log were independently inspected, all zero error and zero in-use-at-exit; **no native RVV Valgrind claim**. [Exact CI limitations](CI-Fuzzing-Valgrind-2026-10-18).

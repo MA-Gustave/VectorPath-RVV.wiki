@@ -57,3 +57,9 @@ Run those **on native RVV 1.0 hardware**; performance under QEMU is not valid ev
 - [Build and toolchains](https://github.com/MA-Gustave/vectorpath-rvv/wiki/Build-and-Toolchains) — toolchain environments and cross-compilation caveats
 - [Known limitations and status](https://github.com/MA-Gustave/vectorpath-rvv/wiki/Known-Limitations-and-Status) — current qualification requirements
 - [V5 migration status](https://github.com/MA-Gustave/vectorpath-rvv/blob/main/RVV_V5_MIGRATION_STATUS.md) — the snapshot's known migration checklist
+
+## Starting specifically from the frozen A2 source distribution
+
+The 18 October **complete source ZIP** is not the older DROP ROOT overlay: extract it into a **new or backed-up VectorPath-RVV working tree**, keeping original licences/notices. Check `RELEASE_START_HERE.md`, `docs/release/FROZEN_SOURCE_MANIFEST.json` and `SHA256SUMS_RELEASE.txt`. Keep MethodLab's `engine/` **unchanged**.
+
+The intended default profile is A2/16384/packed off/original Stage 2. Source and regenerated `singleheader/` were smoke-tested, but native benchmarks are in the separately archived Test 106 results. For publish/review, see [release status](Release-Status-and-Scope), [build flags](Release-Candidate-A2-2026-10-18), and [publishing checklist](Final-Release-Checklist).

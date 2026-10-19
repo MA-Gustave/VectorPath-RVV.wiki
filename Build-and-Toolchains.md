@@ -58,3 +58,9 @@ Do **not** mistake a CMake configure success for a native functional test. Confi
 ## Reproducibility checklist
 
 Record: Git SHA, toolchain binary paths and versions, `-march`/`-mabi`, compile definitions, link details, `QEMU_CPU` when applicable, real VLEN and CPU where native, suite target, corpus hashes, and exit status. Keep raw logs. See [Testing and correctness](https://github.com/MA-Gustave/vectorpath-rvv/wiki/Testing-and-Correctness).
+
+## Final tested distribution — native versus portable builds (18 October 2026)
+
+The Test 106 accepted release defaults are `SIMDJSON_RVV_ADAPTIVE_V2_LEVEL=2`, `SIMDJSON_RVV_ADAPTIVE_V2_MIN_BYTES=16384`, packed controls off and experimental Stage 2 flags off. Its two native toolchains were GCC on Cloud-V and LLVM/Clang 16 on EPCC. **The complete frozen ZIP is not a Git tag.** See [exact RC macros](Release-Candidate-A2-2026-10-18), [native results](Test-106-Final-Results), [reproducibility](Release-Reproducibility-and-Provenance).
+
+Use separate builds for `VP_STABLE`, `VP_SIMPLE`, `VP_NL4`, and compare to `A2_ORIGINAL` and `OFFICIAL_504` under pinned flags. `python3 scripts/rvv/release_candidate_check.py --compiler g++` is a **portable smoke check**, not a native RVV performance result. Record sysroot, target, ELF SHA-256 and selected implementation; do not mistake fallback execution on an x86 development host for native RVV validation.

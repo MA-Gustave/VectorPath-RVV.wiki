@@ -31,3 +31,7 @@ The original maintainer contact in an inherited security file should **not** be 
 - Original simdjson maintainers have **not** been asked to validate, repair or support this fork.
 
 Read the [fork SECURITY.md](https://github.com/MA-Gustave/vectorpath-rvv/blob/main/SECURITY.md) for the controlling project statement.
+
+## Release evidence note — 18 October 2026
+
+**Current source validation scope:** Test 106 evidence applies to the frozen five benchmark-linked VectorPath C++ files; related x86/default CI #78 belongs to a different repository. Neither result changes authorship, licences or upstream contributor policies. See [release scope](Release-Status-and-Scope) and [CI limits](CI-Fuzzing-Valgrind-2026-10-18).

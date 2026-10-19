@@ -27,3 +27,7 @@ The **Test 106** MethodLab extension uses a SHA-256-pinned, five-file RC source 
 The release gate is **same-machine, same-compiler `VP_STABLE / A2_ORIGINAL`**, plus JSONTestSuite, public JSON and other correctness checks. Separate Cloud-V and EPCC ZIPs are required for final acceptance; a release-candidate ZIP alone is not enough.
 
 See [RC validation](Release-Candidate-A2-2026-10-18) and the MethodLab wiki [Test 106](https://github.com/MA-Gustave/vla-methodlab/wiki/Test-106-Release-Validation).
+
+## Final handoff contract (18 October 2026)
+
+VectorPath is the **published engine/source candidate**; MethodLab is the **experimental harness/evidence custodian**. The frozen candidate was benchmarked natively in MethodLab **Test 106**, and audited offline in **Test 107**. MethodLab's historical pinned `engine/` must not be overwritten to import VectorPath: release-candidate sources live separately under `release_candidates/` and in Test 106 run overlays. Keep raw EPCC/Cloud-V ZIPs immutable and refer to the 18-file Test 106 geomeans. [Details](https://github.com/MA-Gustave/VLA-MethodLab/wiki/Test-106-Release-Validation).

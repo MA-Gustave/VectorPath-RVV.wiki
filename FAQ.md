@@ -53,3 +53,19 @@ The 18 October 2026 RC consolidates A2 level 2, a 16 KiB gate and packed paths d
 ### Is VectorPath already the benchmarked final release?
 
 **No.** The documented 101–104 ratios measure the historic A2 experimental fork against the official **fallback** backend. New VectorPath RC correctness and performance must be verified by Test 106 on both machines before a final version is frozen.
+
+### Is the Test 106 +60% / +89% improvement a speedup over every official simdjson implementation?
+
+No. It is against **official simdjson 5.0.4 `fallback`**, on **18 pinned public documents**, per-document confirmation geomean. The fork is based on 5.0.3 and uses RVV-VLA. The 95 tiny valid JSONTestSuite fixtures are slower than fallback. [Measured scope](Test-106-Final-Results).
+
+### Did VectorPath regress after +64.1% Cloud-V in Test 89?
+
+The +64.1% headline used an exploratory corpus and official 5.0.3 VLS256 comparator. Tests 101–106 used a different comparator or measurement procedure. **Within Test 106**, stable/old-A2 is +0.001% Cloud-V, with identical ELF SHA; no meaningful *consolidation* regression was demonstrated. [Baselines](Performance-Interpretation-and-Baselines).
+
+### Did GitHub CI #78 prove the VectorPath binary is free of RVV memory errors?
+
+No. #78 ran in a **separate repository** at commit `81c6b1c`, with x86/default-implementation Valgrind replay; clean sampled logs are meaningful but not native RVV certification. [CI scope](CI-Fuzzing-Valgrind-2026-10-18).
+
+### Is Test 107 worth rerunning for hours?
+
+No. It is an **offline evidence audit**, not a benchmark; an hour-long “Not responding” state in Studio is abnormal. Preserve its previous report and Test 106 raw inputs. [Test 107](Test-107-Evidence-Audit).

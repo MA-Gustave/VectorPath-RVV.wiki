@@ -55,3 +55,7 @@ The related lab's figures must always be labelled with their own date, source pr
 ## Why keep the research separate?
 
 The code fork contains implementation and test material. [RVV-VLA-Lab](https://github.com/MA-Gustave/vla-methodlab) contains related experiments and reports. The [AI-Orchestrated Experimental Development project](https://github.com/MA-Gustave/AI-Orchestrated-Experimental-Development) is the research interpretation, methodology and publication layer. The three repositories have distinct purposes; none substitutes for independent replication.
+
+## End of optimization campaign — freeze decision (18 October 2026)
+
+Stage 2 `SIMPLE_RUN`/`NL4` were retained as compile-time experimental alternatives after Test 106, **not automatically promoted**. NL4 fails the Cloud-V preset public-data gate (0.9797× on `twitterescaped.json`), even though it greatly improves selected dense-escape syntheses. The compiler-dependent behavior is not causally explained: a Test 105 cross-compiler protocol was prepared but no native 2×2 completion was established. The tested shipping candidate remains `VP_STABLE` A2/16 KiB/packed off, Stage 2 unchanged. See [release status](Release-Status-and-Scope) and [Test 106](Test-106-Final-Results).

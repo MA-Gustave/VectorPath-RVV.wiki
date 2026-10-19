@@ -1,55 +1,43 @@
-> **Independent experimental fork:** Maintained by Gustave Leblanc (MA-Gustave), not the official simdjson project. [Scope and provenance](https://github.com/MA-Gustave/vectorpath-rvv/wiki/Scope-and-Provenance).
+> **Evidence snapshot — 18 October 2026.** This wiki documents the supplied frozen A2 source distribution and archived Test 106 evidence. It does **not** assert a GitHub release/tag exists or that the current `main` branch contains the distribution. VectorPath is an independent simdjson-derived fork, not upstream simdjson.
 
-# Native performance benchmarking
+# Native benchmarking: final methodology and reproducibility
 
-> **Performance claims require native RVV hardware.** QEMU is appropriate for many correctness checks but **not** for comparing native parser throughput.
+**Primary final evidence:** completed [Test 106](Test-106-Final-Results), 18 original public JSON documents with per-document geometric-mean paired ratios in the **confirmation** phase. Official comparator: **simdjson 5.0.4 fallback**. Use native RISC-V; **QEMU is not a throughput platform**.
 
-## Current archived native evidence: A2 vs official fallback
+## Machines and compilers
 
-The 18-document Test 104 public performance stratum reports **A2_G16384 / official 5.0.4 fallback DOM throughput** of **1.8944x on EPCC** and **1.5945x on Cloud-V**. The official comparator is **fallback**, not an RVV implementation. Stage 2 experiments improved synthetic dense escaped strings substantially but had small public-document regressions on Cloud-V. See the full [Results 2026-10-18](Results-2026-10-18), including the 95 tiny valid JSONTestSuite files where official fallback was faster.
+| Environment | Cloud-V | EPCC |
+|---|---|---|
+| Host from Test 106 | `bpf3-16G-2` | `rvc02` |
+| Target | riscv64, RVV-VLA | riscv64, RVV-VLA |
+| Toolchain | Native GCC | LLVM/Clang 16 targeting riscv64 |
+| ISA/ABI | `rv64gcv` / `lp64d` | same |
+| Confirmation rows total, incl. all workloads | 92,435 rows across run | 75,400 rows across run |
+| Affinity listed in run manifest | 8 CPUs | 2 CPUs |
 
-**These measurements are not validation of the newly consolidated VectorPath RC.** The new `VP_STABLE / A2_ORIGINAL` native comparison is Test 106 and must pass on both platforms before release. Older `bench_native.py` native comparisons against a v5.0.3 VLS reference are a **different experiment**: never combine its ratio with the later v5.0.4 fallback results.
+## Variant matrix
 
-## Benchmark harness
+- `OFFICIAL_504`: upstream official **fallback** reference.
+- `A2_ORIGINAL`: pinned old A2; *internal* release control.
+- `VP_STABLE`: frozen A2/16 KiB/packed off, Stage 2 original.
+- `VP_SIMPLE`: experimental simple escape chaining; **not shipping**.
+- `VP_NL4`: experimental four-`\n` optimization; **not shipping**.
 
-The source includes [`scripts/rvv/perf/bench_native.py`](https://github.com/MA-Gustave/vectorpath-rvv/blob/main/scripts/rvv/perf/bench_native.py) and [`scripts/rvv/native_suite.py`](https://github.com/MA-Gustave/vectorpath-rvv/blob/main/scripts/rvv/native_suite.py).
+Each variant is separately built in the appropriate run directory; keep the exact compiler, flags, definitions, corpus hash, backend selection and ELF hash. Compare on **the same machine** and document, not across EPCC/Cloud-V absolute GB/s values.
 
-```bash
-python3 scripts/rvv/perf/bench_native.py preflight --compiler gcc
-python3 scripts/rvv/perf/bench_native.py all --compiler gcc --profile quick --vls-bits 256
-```
+## Split populations (never merge)
 
-The standalone performance harness supports `preflight`, `prepare`, `run`, `report` and `all`. It compares a current RVV-VLA candidate with a pristine upstream RVV-VLS reference at an explicitly pinned base version.
+- **18 public JSON files:** primary real-document performance headline and release gate. One ratio per public document, equal document weight.
+- **95 tiny valid JSONTestSuite files:** secondary benchmark of documents 2–110 bytes; monitor regressions separately.
+- **Remaining JSONTestSuite cases:** validity/conformance, not throughput data when invalid or implementation-defined.
+- **Synthetic escapes:** targeted mechanism analysis, not population-level performance.
 
-An integrated run can be launched with:
+## Metric meaning
 
-```bash
-python3 scripts/rvv/native_suite.py --preset phase1
-```
+Compute `ratio = throughput(candidate) / throughput(reference)` for a paired document and take the **geometric mean** of ratios across documents. 1.6007× means 60.07% greater throughput on this aggregation, not 60.07% lower time for every document. Stage 1 and Stage 2 ratios characterize different operations and should not be summed.
 
-The suite advertises `smoke`, `phase1`, `matrix` and `standard` presets. Check tool availability, correct compilation and test results **before** interpreting output.
+## Qualification and historical interpretation
 
-## Baseline provenance
+Test 106 stable-vs-old A2: **+0.001% Cloud-V** and **−0.041% EPCC**; both passed their preset non-regression gate. Test 89's +64.1% Cloud-V used another corpus and comparator and cannot be subtracted from Test 106. Test 105's compiler matrix remains unverified as complete in the supplied record.
 
-The performance README pins upstream **simdjson v5.0.3** to commit **`bf89ddd00ef5fcb6a7f20611ea8853d258b67249`**. The baseline is a reference source version, not a confirmation that every fork experiment ran successfully. The source record includes VLA variants such as `current`, `sparse-index`, and `packed-index`, and E00–E14 engine plans.
-
-Do not compare runs built with different corpus sizes, dispatch behavior, target flags or differently modified upstream trees as if they were equivalent.
-
-## Reporting format
-
-For each *independently measured* result, publish:
-
-1. Git SHA and state of the working tree (include an archived snapshot if dirty).
-2. CPU model, machine configuration, RVV version, physical VLEN, OS and governor/affinity.
-3. GCC/Clang versions, complete compiler/link flags, selected backend and build artifact hashes.
-4. Parsed workload identity, corpus hash, JSON characteristics, input size and trial count.
-5. Test suite status, correctness failures and exclusion criteria.
-6. Stage 1, Stage 2 and end-to-end DOM results **separately**, including units and run-to-run variation.
-7. Paired baseline details, handling of startup, dispatch, and input profiling overhead.
-8. Negative cases and regressions, not only aggregate speedups.
-
-## Research results versus a product guarantee
-
-The associated [research repository](https://github.com/MA-Gustave/AI-Orchestrated-Experimental-Development) records experimental observations, including historic E00–E14 measurements and limitations. Those figures are **reported observations under stated conditions**, not universal gains, independently certified performance or results from this new v5.0.3 migration unless a matching run is documented.
-
-Read [Experiments and research](https://github.com/MA-Gustave/vectorpath-rvv/wiki/Experiments-and-Research) and [`scripts/rvv/perf/README.md`](https://github.com/MA-Gustave/vectorpath-rvv/blob/main/scripts/rvv/perf/README.md).
+Detailed native measurements, full per-document table and the source manifest are archived in the separate Test 106 evidence ZIP. More: [Test 106](Test-106-Final-Results), [baselines](Performance-Interpretation-and-Baselines), [build/toolchains](Build-and-Toolchains), [source custody](Release-Reproducibility-and-Provenance).

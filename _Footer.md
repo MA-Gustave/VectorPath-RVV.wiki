@@ -1,1 +1,1 @@
-Independent experimental software. Inherited licence/copyright notices remain in effect. [VectorPath RVV](https://github.com/MA-Gustave/vectorpath-rvv) · [VLA MethodLab](https://github.com/MA-Gustave/vla-methodlab).
+[VectorPath](Home) · [18-file native results](Test-106-Final-Results) · [CI scope](CI-Fuzzing-Valgrind-2026-10-18) · [Attribution and licence scope](Licences-and-Credits) · Evidence snapshot: 2026-10-18. Independent simdjson-derived research fork; not official simdjson.

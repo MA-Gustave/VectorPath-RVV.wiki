@@ -57,3 +57,7 @@ The RC's regenerated `singleheader/` includes the RVV-VLA source; single-header 
 [`scripts/rvv/engines/experiments.json`](https://github.com/MA-Gustave/vectorpath-rvv/blob/main/scripts/rvv/engines/experiments.json) describes a **fixed E00–E14 matrix** of hypotheses, including dense structural documents, numeric inputs, escaped strings, UTF-8, packed indexes and Stage 2 prefetch. This is a set of declared experiments, **not** evidence of a live self-improving autotuner or validated speedups.
 
 Continue with [Experiments and research](https://github.com/MA-Gustave/vectorpath-rvv/wiki/Experiments-and-Research).
+
+## Configuration qualified by Test 106 (18 October 2026)
+
+The final **stable A2** dispatch uses `SIMDJSON_RVV_ADAPTIVE_V2_LEVEL=2`, a `16384`-byte size threshold and packed paths disabled by default. This is the **Stage 1 / dispatch** configuration. The default **Stage 2 JSON string parser remains original/stable**. Opt-in `SIMPLE_RUN` and `NL4` modify Stage 2 escape handling only; their dense synthetic benefits did not produce a universal public-data gain (NL4 failed Cloud-V). Source-level details and macro names: [stable RC](Release-Candidate-A2-2026-10-18), [Test 106](Test-106-Final-Results).

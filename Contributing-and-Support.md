@@ -21,3 +21,7 @@ This is a publicly readable experimental project, not a guarantee of bug triage,
 ## How to research responsibly
 
 Keep negative results and known problems visible. Identify AI assistance, unverified hypotheses and missing native validation. Avoid treating the original project's speed claims, papers or users as independently demonstrated RVV-VLA outcomes.
+
+## Release evidence note — 18 October 2026
+
+**Current source validation scope:** Test 106 evidence applies to the frozen five benchmark-linked VectorPath C++ files; related x86/default CI #78 belongs to a different repository. Neither result changes authorship, licences or upstream contributor policies. See [release scope](Release-Status-and-Scope) and [CI limits](CI-Fuzzing-Valgrind-2026-10-18).

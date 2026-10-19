@@ -1,51 +1,55 @@
-# A2 stable release candidate — 18 October 2026
+> **Evidence snapshot — 18 October 2026.** This wiki documents the supplied frozen A2 source distribution and archived Test 106 evidence. It does **not** assert a GitHub release/tag exists or that the current `main` branch contains the distribution. VectorPath is an independent simdjson-derived fork, not upstream simdjson.
 
-**Status: release candidate (RC), not a final certified release.** This page describes the **supplied VectorPath-RVV A2 stable / optional Stage 2 ZIP**, not an independently verified live GitHub tag. Native release acceptance is pending Test 106 on **both Cloud-V and EPCC**.
+# A2 stable — validated source snapshot (18 October 2026)
 
-## Responsibility and source identity
+**Status:** source distribution frozen and **native Test 106 accepted on both machines**. A public VectorPath Git commit/tag/Release is **not documented by this offline archive**; the maintainer must still create and record one. The word *stable* describes the **chosen configuration**, not a claim of universal correctness.
 
-- **VectorPath-RVV** is the simdjson-derived C++ engine and intended separately distributed implementation.
-- **VLA-MethodLab** is the experiment, corpus, UI, remote execution and evidence environment. Its older `engine/` must remain pinned for historical Tests 101–105.
-- The RC was consolidated from the same historical fork used in Tests 101–105. The pinned original source identity includes `src/simdjson.cpp` SHA-256 `fdaea284a48b30ab3e912e1cd3580e920fe186a229faabba97d9b24eed095e16` and `src/rvv/engines/engine_plan.h` SHA-256 `7ebd7d2f4606c9ed9db77bcced50371e669698e5278f1afc4e5369fc5b4e7f4e` **before** RC modifications. These are NOT the new patched-file checksums.
-- Create a new immutable Git tag and checksum manifest only **after** final native validation. Until then, call it an RC and do not reuse historic source hashes to identify the RC binaries.
+## Exactly what we intend to ship
 
-## Default configuration in the supplied RC
+| Compile-time control | Frozen value | Evidence / behavior |
+|---|---:|---|
+| `SIMDJSON_RVV_ADAPTIVE_V2_LEVEL` | **2** | A2 dispatch classifier |
+| `SIMDJSON_RVV_ADAPTIVE_V2_MIN_BYTES` | **16384** | 16 KiB public-tested cutoff |
+| `SIMDJSON_RVV_ADAPTIVE_V2_QUICK_BYTES` | 512 | prefix classifier |
+| `SIMDJSON_RVV_ENABLE_PACKED_CONTROL` | **0** | packed paths disabled by default |
+| packed index/escape/quote/shift sub-switches | inherit disabled state | can override explicitly for historical experiments |
+| `SIMDJSON_IMPLEMENTATION_RVV_VLS` | preferred off when VLA available | steer to scalable RVV-VLA |
+| `SIMDJSON_VECTORPATH_STAGE2_SIMPLE_RUN` | **0** | experimental opt-in |
+| `SIMDJSON_VECTORPATH_STAGE2_NL4` | **0** | experimental opt-in; requires SIMPLE_RUN |
 
-| Control | Stable RC setting | Source / reason |
-|---|---|---|
-| Adaptive plan level | `SIMDJSON_RVV_ADAPTIVE_V2_LEVEL=2` | A2 classifier |
-| Minimum adaptive size | `SIMDJSON_RVV_ADAPTIVE_V2_MIN_BYTES=16384` | 16 KiB, empirically selected |
-| Quick prefix | `SIMDJSON_RVV_ADAPTIVE_V2_QUICK_BYTES=512` | Classification prefix |
-| Packed writer / escape / quote / shift | disabled by default | Previously observed negative performance cases |
-| Backend selection | RVV-VLA preferred when RVV-VLA and RVV-VLS are both available | Same family as benchmarked A2 |
-| Normal Stage 2 decoder | original stable path | No unconditional Stage 2 promotion |
-| `SIMDJSON_VECTORPATH_STAGE2_SIMPLE_RUN` | `0` (off) | Experimental adjacent simple escape loop |
-| `SIMDJSON_VECTORPATH_STAGE2_NL4` | `0` (off) | Experimental four-pair `\\n` specialization |
+Primary policy in `src/rvv/engines/engine_plan.h`; additional packed control in `src/rvv/string_scanner.h`; experimental Stage 2 branches in `src/generic/stage2/stringparsing.h`. These defaults are documented in the shipped **`RELEASE_START_HERE.md`** and **`README-VECTORPATH-RELEASE-CANDIDATE.md`**. Normal source tree and regenerated `singleheader/` are both supplied.
 
-The adaptive and packed settings are in `src/rvv/engines/engine_plan.h`. Stage 2 compile-time options are in `src/generic/stage2/stringparsing.h`. Both experimental flags are **off unless explicitly set to 1**. `NL4=1` requires `SIMPLE_RUN=1`; the source rejects invalid combinations. Legacy flags remain available for separate research builds; their presence is not a recommendation for production.
+## Build examples
 
-## Build variants without modifying the RC source
+Set target ISA and ABI for the actual RISC-V compiler; options applied to the **library translation unit**, not only the client:
 
-Create independent build directories or compilation units and apply these **definitions to the whole `simdjson.cpp` compilation**, not only a benchmark client.
+```bash
+# Example native RISC-V GCC C++ source compile. Adjust include/link and target path to your build.
+g++ -std=c++17 -O3 -DNDEBUG -g0 -pthread \
+    -march=rv64gcv -mabi=lp64d -Iinclude -c src/simdjson.cpp -o simdjson-stable.o
 
-```text
-STABLE:      -DSIMDJSON_VECTORPATH_STAGE2_SIMPLE_RUN=0 -DSIMDJSON_VECTORPATH_STAGE2_NL4=0
-SIMPLE_RUN:  -DSIMDJSON_VECTORPATH_STAGE2_SIMPLE_RUN=1
-NL4:         -DSIMDJSON_VECTORPATH_STAGE2_SIMPLE_RUN=1 -DSIMDJSON_VECTORPATH_STAGE2_NL4=1
+# Experimental only; do not use for published stable numbers:
+# -DSIMDJSON_VECTORPATH_STAGE2_SIMPLE_RUN=1
+# -DSIMDJSON_VECTORPATH_STAGE2_SIMPLE_RUN=1 -DSIMDJSON_VECTORPATH_STAGE2_NL4=1
 ```
 
-The stable build uses these `0` settings by default even when the explicit `-D` switches are omitted. When targeting native RISC-V, the benchmarked A2 class uses `-O3 -march=rv64gcv -mabi=lp64d` and the `rvv` implementation, with `rvv_vls` disabled for a strict same-backend comparison. Compiler-specific toolchain configuration is required.
+For Clang cross-compilation, use the configured sysroot and `--target=riscv64-unknown-linux-gnu`, inspect the emitted backend and record complete flags. `NL4=1` without `SIMPLE_RUN=1` is a deliberate compilation error. Host portable smoke check (fallback on x86):
 
-## Source distribution
+```bash
+python3 scripts/rvv/release_candidate_check.py --compiler g++
+```
 
-The supplied RC refreshes `src/`, `include/` and the **generated** `singleheader/`. Verify the single-header artifacts match the normal source build and do not copy a stale single-header from the earlier development snapshot. Compilation and local x86 fallback checks were performed; these are **not native RVV test evidence**.
+## Native release gate — completed
 
-## Release gate — do not skip
+Test 106 used **18 original public JSONs** in confirmation and a same-host same-compiler original A2 control. The predeclared acceptance gate was a stable/A2 geometric mean **≥0.995×** and no public document below **0.980×**. `VP_STABLE` passed on both hosts (Cloud-V **+0.001%**, EPCC **−0.041%** vs original A2). ELF hashes matched old A2 on each host, and 340 JSONTestSuite verdicts per host matched.
 
-1. **Native correctness:** pinned 18 original public JSON, JSONTestSuite including negatives and implementation-dependent cases, UTF-8 / Unicode / surrogate handling, streaming and On-Demand paths; compare normal and single-header builds.
-2. **Same-machine A/B:** compare `VP_STABLE` to the original `A2_ORIGINAL` with identical compiler, flags, CPU and inputs on each machine. The independent official 5.0.4 **fallback** baseline is context, not the same-backend gate.
-3. **Predeclared public gate:** file-equal geomean `VP_STABLE / A2_ORIGINAL ≥ 0.995x` over the **18 original public documents**, and investigate/reject any document below `0.980x` as specified by Test 106. Check separate tiny valid JSONTestSuite and escape-stress strata; never combine them into a single headline score.
-4. **Optional Stage 2**: promote only after conformance, public non-regression and convincing results on independent **real escaped** JSON on both machines. Dense homemade strings alone are insufficient.
-5. **Freeze:** record real RC commit and binary hashes, raw logs, compiler versions, two machine reports and known limits; tag, then avoid extra tuning before publication.
+`VP_SIMPLE` passed the formal 18-file gate but did not deliver convincing overall benefit on Cloud-V; `VP_NL4` **failed** on Cloud-V (`twitterescaped.json` 0.9797×). Both stay off. The complete result is on [Test 106](Test-106-Final-Results).
 
-Test 106 is the short, **two-hour measurement** release comparison. Compilation and Slurm queueing are extra. See the MethodLab [Test 106 validation](https://github.com/MA-Gustave/vla-methodlab/wiki/Test-106-Release-Validation) and this wiki's [Native benchmarks](Native-Benchmarks) and [Known limitations](Known-Limitations-and-Status).
+## Do not confuse release identities
+
+- The native tested files are five SHA-256-matched C++ sources recorded in `docs/release/FROZEN_SOURCE_MANIFEST.json`.
+- The full ZIP is a **complete source snapshot**, not a patch and not a Git clone.
+- Historical `engine/` in VLA-MethodLab is an earlier pinned source for old experiments. **Do not overwrite it** with the VectorPath ZIP.
+- The external official comparison is **simdjson 5.0.4 fallback**, while VectorPath is a **5.0.3-derived fork**.
+
+See [release status](Release-Status-and-Scope), [full reproducibility checklist](Release-Reproducibility-and-Provenance), [per-document results](Test-106-Final-Results) and [final checklist](Final-Release-Checklist).

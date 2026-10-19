@@ -9,3 +9,7 @@ The independent fork has a **mixed-origin** licensing framework. The root `LICEN
 At the 14 October 2026 snapshot, **zero additions were evidenced as newly reserved**. New paths or performance results do not prove ownership. A rights-provenance register must be completed before imposing a new proprietary assertion on any portion of code.
 
 Official files: [LICENSE](https://github.com/MA-Gustave/VectorPath-RVV/blob/main/LICENSE) · [LICENSE-SCOPE.md](https://github.com/MA-Gustave/VectorPath-RVV/blob/main/LICENSE-SCOPE.md) · [LICENSE-ORIGINAL-ADDITIONS.md](https://github.com/MA-Gustave/VectorPath-RVV/blob/main/LICENSE-ORIGINAL-ADDITIONS.md) · [PROVENANCE-ADDITIONS.md](https://github.com/MA-Gustave/VectorPath-RVV/blob/main/PROVENANCE-ADDITIONS.md) · [UPSTREAM-EXCLUSION.md](https://github.com/MA-Gustave/VectorPath-RVV/blob/main/UPSTREAM-EXCLUSION.md).
+
+## Release evidence note — 18 October 2026
+
+**Current source validation scope:** Test 106 evidence applies to the frozen five benchmark-linked VectorPath C++ files; related x86/default CI #78 belongs to a different repository. Neither result changes authorship, licences or upstream contributor policies. See [release scope](Release-Status-and-Scope) and [CI limits](CI-Fuzzing-Valgrind-2026-10-18).

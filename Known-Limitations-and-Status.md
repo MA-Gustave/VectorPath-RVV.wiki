@@ -1,43 +1,31 @@
-> **Historical research documentation:** migrated from the earlier experimental fork. Interpret dates and status with the archived snapshot; current source-of-truth is VectorPath RVV.
+> **Evidence snapshot — 18 October 2026.** This wiki documents the supplied frozen A2 source distribution and archived Test 106 evidence. It does **not** assert a GitHub release/tag exists or that the current `main` branch contains the distribution. VectorPath is an independent simdjson-derived fork, not upstream simdjson.
 
-> **Independent experimental fork:** Maintained by Gustave Leblanc (MA-Gustave), not the official simdjson project. [Scope and provenance](https://github.com/MA-Gustave/vectorpath-rvv/wiki/Scope-and-Provenance).
+# Current status and known limitations
 
-# Known limitations and status
+## Current source snapshot — 18 October 2026
 
-**Status snapshot: 13 October 2026.** This page describes what the supplied source record states; it is **not** a live CI dashboard or a current native-test certificate.
+The supplied frozen source distribution has **completed native release acceptance** under **Test 106** on Cloud-V and EPCC, and passed its predeclared **stable-vs-A2** non-regression gate. A later offline Test 107 audit also found **ENGINE PASS**. This does **not** establish an immutable public Git release/tag (maintainer action still required), nor complete memory safety or coverage across all RVV implementations.
 
-## More recent update — 18 October 2026 (RC, not certified)
+## Validated under specific conditions
 
-The new A2 release candidate defaults to **A2 / 16 KiB / packed-off**, prefers RVV-VLA, and includes opt-in, default-disabled Stage 2 `SIMPLE_RUN`/`NL4` code. Local compilation and smoke tests were reported for the rebuilt normal and singleheader sources. **The native EPCC/Cloud-V Test 106 validation is not yet in the provided evidence**. Therefore, historical migration-state wording below applies to the earlier snapshot, while [A2 RC validation](Release-Candidate-A2-2026-10-18) applies to the new candidate. Do **not** claim a final stable public release, a new version tag or universal performance guarantee yet.
+- RVV-VLA A2/16 KiB/packed-off stable defaults; original Stage 2.
+- 18 pinned original public JSON documents; measured throughput against upstream **5.0.4 fallback**: **1.6007× Cloud-V**, **1.8946× EPCC**.
+- 340 JSONTestSuite cases on each machine, zero observed expected-verdict discrepancies and cross-variant disagreement.
+- Candidate `VP_STABLE` and old `A2_ORIGINAL` produced identical ELF digests *within each host*.
+- Related GitHub Actions #78 in **separate `Simdjson-rvv-vla` repository** passed; five sampled Valgrind records from its x86/default replay were clean.
 
-Test 104's reported standardized conformance had no disagreements; on extremely tiny JSON documents (median 8 bytes) the official fallback beat original A2. Compiler/hardware interaction remains uncertain pending Test 105 cross-toolchain results. See [Results](Results-2026-10-18).
+## Important performance and safety boundaries
 
-## Confirmed source organization
+1. **Tiny JSON regression:** for 95 valid 2–110-byte fixtures, the official fallback beat the stable RVV engine on both hosts (0.6665× / 0.8497×).
+2. **Escaping density:** the stable Stage 2 path is slow on pathological backslash-heavy synthetic inputs; `SIMPLE_RUN`/`NL4` speed these up but are not a universal public-corpus win. NL4 failed the Cloud-V predeclared gate.
+3. **No matched optimized official RVV comparison:** the official denominator is **fallback**, with a different upstream simdjson version than the fork.
+4. **No cross-compiler causal inference:** the planned Test 105 native GCC×LLVM matrix is not documented as completed; performance differences may also reflect clock/affinity/OS conditions.
+5. **No native RVV memory-safety certificate:** the observed CI Valgrind replay was on x86/default implementations, not the frozen VectorPath RISC-V binary.
+6. **No universal correctness proof:** JSONTestSuite is valuable, but finite; additional VLEN/dispatch, On-Demand and streaming modes may still require testing.
+7. **Source status:** the distributed ZIP is frozen, but public Git head / release tag identity has not been supplied.
 
-- A backend called `rvv` and RVV-specific include/source/test directories appear in the snapshot.
-- The migrated tree identifies upstream simdjson **v5.0.3**, commit `bf89ddd00ef5fcb6a7f20611ea8853d258b67249`, as its base reference.
-- QEMU toolchains and a multi-VLEN test runner are present.
-- Native performance scripts describe controlled comparisons to upstream RVV-VLS and variation experiments.
-- E00–E14 is a fixed experiment matrix, not a deployed autonomous optimizer.
+## Historical migration note
 
-## Not established by the supplied record
+The older file `RVV_V5_MIGRATION_STATUS.md` and wiki text around 13 October documented a pre-qualification snapshot whose native correctness was still pending. That history should **not override** the later Test 106 evidence, but the latter is narrower than a universal endorsement of all old migration tasks.
 
-- Complete native correctness across GCC, Clang, dispatch modes and VLENs.
-- Production-grade memory safety or complete JSON API conformance for RVV changes.
-- Benchmarks independently reproduced from an immutable release of the new v5 migration.
-- General end-to-end speedup on arbitrary JSON documents or processors.
-- An upstream maintainer's acceptance, integration, rejection of a specific PR, or support commitment.
-
-The file [RVV_V5_MIGRATION_STATUS.md](https://github.com/MA-Gustave/vectorpath-rvv/blob/main/RVV_V5_MIGRATION_STATUS.md) explicitly recorded **native correctness not yet validated** and requested the native GCC/Clang checks before promoting the backend.
-
-## Priority next checks
-
-1. Native GCC global RVV test suite.
-2. Native Clang global RVV test suite.
-3. GCC dispatch profile and actual backend selection for both `rvv` and `rvv_vls`.
-4. Differential JSON validity, streaming, UTF-8, escapes, boundary and DOM/On-Demand tests.
-5. Source snapshot and independent v5.0.3 baseline build with identical work conditions.
-6. Native Stage 1 / Stage 2 / DOM measurements, plus negative-case reporting.
-7. Optional replication with another CPU or compiler and held-out corpora.
-
-A successful later test must be recorded with a date, SHA and logs to replace this page's snapshot status. See [Testing and correctness](https://github.com/MA-Gustave/vectorpath-rvv/wiki/Testing-and-Correctness) and [Native benchmarks](https://github.com/MA-Gustave/vectorpath-rvv/wiki/Native-Benchmarks).
+See [release status](Release-Status-and-Scope), [test results](Test-106-Final-Results), [CI](CI-Fuzzing-Valgrind-2026-10-18) and [final sign-off](Final-Release-Checklist).

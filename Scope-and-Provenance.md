@@ -9,3 +9,7 @@ No current original addition is registered as conclusively Covered Material unde
 **No-upstream integration permission** is given for *qualifying verified rights-reserved additions*, regardless of the person attempting incorporation into `simdjson/simdjson`. Valid earlier Apache/MIT rights and independently authored implementations remain untouched.
 
 Read the authoritative [licence scope](https://github.com/MA-Gustave/VectorPath-RVV/blob/main/LICENSE-SCOPE.md), [source register](https://github.com/MA-Gustave/VectorPath-RVV/blob/main/PROVENANCE-ADDITIONS.md), [upstream exclusion](https://github.com/MA-Gustave/VectorPath-RVV/blob/main/UPSTREAM-EXCLUSION.md), and [contribution policy](https://github.com/MA-Gustave/VectorPath-RVV/blob/main/CONTRIBUTING.md).
+
+## Release evidence note — 18 October 2026
+
+**Current source validation scope:** Test 106 evidence applies to the frozen five benchmark-linked VectorPath C++ files; related x86/default CI #78 belongs to a different repository. Neither result changes authorship, licences or upstream contributor policies. See [release scope](Release-Status-and-Scope) and [CI limits](CI-Fuzzing-Valgrind-2026-10-18).
